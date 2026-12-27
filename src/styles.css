@@ -1,0 +1,804 @@
+@property --shimmer-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  --bg: #080809;
+  --well: #0e0e10;
+  --well-elev: #141417;
+  --hairline: rgba(255, 255, 255, 0.085);
+  --hairline-strong: rgba(255, 255, 255, 0.18);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --ivory: #ededeb;
+  --muted: #848480;
+  --dim: #5c5c58;
+  --lime: #dbf570;
+
+  --font-display: 'Anybody', system-ui, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-body: 'Familjen Grotesk', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: var(--ivory);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  overflow-x: hidden;
+  background-image: radial-gradient(
+    ellipse 70% 42% at 50% -4%,
+    rgba(255, 255, 255, 0.05),
+    transparent 72%
+  );
+  background-attachment: fixed;
+}
+
+::selection {
+  background: var(--ivory);
+  color: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ivory);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Quiet Darkroom Header ──────────────────────────────────────── */
+.darkroom-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(8, 8, 9, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.darkroom-header-inner {
+  max-width: 1380px;
+  margin: 0 auto;
+  min-height: 58px;
+  padding: 10px clamp(20px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.header-brand {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.header-brand-count {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  overflow-x: auto;
+}
+
+.header-nav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13.5px;
+  white-space: nowrap;
+  transition: color 140ms ease;
+}
+
+.header-nav a:hover {
+  color: var(--ivory);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.header-readout {
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .header-nav,
+  .header-readout {
+    display: none;
+  }
+}
+
+/* ── Quiet Tactile Pills ────────────────────────────────────────── */
+.pill-btn {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ivory);
+  font-size: 12.5px;
+  font-weight: 500;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: var(--bevel);
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms var(--ease-out);
+}
+
+.pill-btn:active {
+  transform: scale(0.97);
+}
+
+.pill-btn.is-solid {
+  background: var(--ivory);
+  color: var(--bg);
+  border-color: var(--ivory);
+}
+
+.pill-btn.is-active {
+  background: var(--ivory);
+  color: var(--bg);
+  border-color: var(--ivory);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill-btn:not(.is-solid):not(.is-active):hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.28);
+  }
+  .pill-btn.is-solid:hover {
+    opacity: 0.9;
+  }
+}
+
+/* ── Main Container ─────────────────────────────────────────────── */
+.monograph-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+/* ── Asymmetric Poster Opening (Proto 2 type + Proto 3 darkroom) ── */
+.manifest-opening {
+  padding: clamp(68px, 11vh, 136px) 0 clamp(64px, 10vh, 112px);
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: clamp(28px, 4vw, 64px);
+  align-items: end;
+}
+
+@media (max-width: 860px) {
+  .manifest-opening {
+    grid-template-columns: 1fr;
+  }
+}
+
+.manifest-headline {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75;
+  font-size: clamp(3.1rem, 7.2vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.manifest-inline-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  vertical-align: middle;
+  margin-left: 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: var(--bg);
+  text-decoration: none;
+  transform: translateY(-0.14em);
+  transition: opacity 140ms ease, transform 140ms var(--ease-out);
+}
+
+.manifest-inline-cta:active {
+  transform: translateY(-0.14em) scale(0.97);
+}
+
+.opening-prose {
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1.45vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 34ch;
+}
+
+.opening-prose em {
+  font-style: italic;
+  color: var(--ivory);
+}
+
+/* ── Claim -> Live Darkroom Well Chapters ───────────────────────── */
+.chapter-row {
+  display: grid;
+  grid-template-columns: 0.36fr 0.64fr;
+  gap: clamp(28px, 4.5vw, 68px);
+  padding: clamp(64px, 10vh, 112px) 0;
+  border-top: 1px solid var(--hairline);
+  align-items: start;
+}
+
+@media (max-width: 920px) {
+  .chapter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chapter-console {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 920px) {
+  .chapter-console {
+    position: static;
+  }
+}
+
+.console-meta-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--dim);
+}
+
+.console-source {
+  color: var(--muted);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 140ms ease;
+}
+
+.console-source:hover {
+  color: var(--ivory);
+}
+
+.console-title {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 75;
+  font-size: clamp(1.85rem, 2.7vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.console-desc {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 38ch;
+}
+
+/* Minimal Darkroom Sliders */
+.fader-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 16px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  max-width: 320px;
+}
+
+.fader-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fader-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: rgba(237, 237, 235, 0.82);
+}
+
+.fader-val {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.fader-item input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 1.5px;
+  background: rgba(255, 255, 255, 0.18);
+  cursor: pointer;
+}
+
+.fader-item input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 2px solid var(--bg);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  transition: transform 120ms var(--ease-out);
+}
+
+.fader-item input[type='range']::-webkit-slider-thumb:active {
+  transform: scale(1.18);
+}
+
+.console-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Inline Darkroom Code Drawer */
+.inline-code-box {
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: var(--well);
+  box-shadow: var(--bevel);
+  overflow: hidden;
+  max-width: 380px;
+}
+
+.inline-code-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.code-tab-group {
+  display: flex;
+  gap: 4px;
+}
+
+.code-tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.code-tab-btn.is-active {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--ivory);
+}
+
+.code-copy-btn {
+  appearance: none;
+  border: 1px solid var(--hairline-strong);
+  background: transparent;
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.inline-code-pre {
+  padding: 13px;
+  max-height: 240px;
+  overflow: auto;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.65;
+  color: #dcdcd8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ── Recessed Darkroom Well (Proto 3 soul) ──────────────────────── */
+.chapter-well {
+  position: relative;
+  min-height: clamp(440px, 58vh, 560px);
+  border-radius: 16px;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--bevel), 0 32px 84px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.surface-lime {
+  background: var(--lime);
+  color: #000000;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.surface-paper {
+  background: #f2f1ec;
+  color: #141413;
+}
+
+.surface-ink {
+  background: var(--well);
+  color: var(--ivory);
+}
+
+.surface-slate {
+  background: #0a0b0d;
+  color: var(--ivory);
+}
+
+.chapter-well.surface-ink::before,
+.chapter-well.surface-slate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(255, 255, 255, 0.05),
+    transparent 70%
+  );
+}
+
+/* Magnetic Control Button */
+.magnetic-control-btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  border-radius: 999px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  cursor: pointer;
+  box-shadow: var(--bevel), 0 12px 32px rgba(0, 0, 0, 0.35);
+  will-change: transform;
+}
+
+/* Shimmer Border */
+.shimmer-shell {
+  padding: 1px;
+  background: conic-gradient(
+    from var(--shimmer-angle),
+    rgba(255, 255, 255, 0.07) 0deg,
+    rgba(255, 255, 255, var(--shimmer-glow, 0.78)) var(--shimmer-half, 40deg),
+    rgba(255, 255, 255, 0.07) var(--shimmer-arc, 80deg)
+  );
+  animation: shimmer-orbit var(--shimmer-speed, 4s) linear infinite;
+}
+
+.shimmer-inner {
+  background: #121215;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes shimmer-orbit {
+  to {
+    --shimmer-angle: 360deg;
+  }
+}
+
+/* Optical Focus serif refinement inside darkroom */
+.optical-focus-group {
+  font-family: var(--font-serif);
+}
+
+/* ── Quiet Archive Index ────────────────────────────────────────── */
+.archive-section {
+  padding: clamp(56px, 8vh, 96px) 0 120px;
+  border-top: 1px solid var(--hairline);
+}
+
+.archive-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.archive-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.75rem, 2.8vw, 2.3rem);
+  font-weight: 400;
+  color: var(--ivory);
+}
+
+.archive-controls {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.archive-search {
+  border: 1px solid var(--hairline);
+  background: var(--well);
+  border-radius: 999px;
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--ivory);
+  width: 210px;
+  outline: none;
+}
+
+.archive-search:focus {
+  border-color: var(--hairline-strong);
+}
+
+.archive-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--hairline);
+}
+
+.archive-table th {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dim);
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.archive-table td {
+  padding: 14px 8px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.archive-table tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.table-link {
+  color: var(--ivory);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.table-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.table-del-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.table-del-btn:hover {
+  color: #ff7b72;
+}
+
+/* ── Add Study Dialog (Darkroom sheet) ──────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.add-dialog {
+  width: min(540px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--well);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--bevel), 0 32px 84px rgba(0, 0, 0, 0.75);
+}
+
+.add-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.add-dialog-header h2 {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.segmented-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.segmented-tabs button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 8px;
+  border-radius: 7px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.segmented-tabs button.is-active {
+  background: var(--well-elev);
+  color: var(--ivory);
+  box-shadow: var(--bevel);
+}
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .field-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--bg);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  color: var(--ivory);
+  padding: 8px 10px;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--hairline-strong);
+}
+
+.mono-input {
+  font-family: var(--font-mono);
+  font-size: 11.5px !important;
+}
+
+.add-form-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+/* ── Mobile Touch Targets ───────────────────────────────────────── */
+@media (max-width: 640px), (pointer: coarse) {
+  .pill-btn,
+  .archive-search {
+    min-height: 40px;
+  }
+}
+
+/* ── Reduced Motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-shell {
+    animation: none;
+  }
+  .optical-focus-line,
+  .mask-split-inner {
+    transition-property: opacity !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
