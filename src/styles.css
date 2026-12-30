@@ -501,6 +501,74 @@ textarea {
   color: var(--ivory);
 }
 
+.surface-forest {
+  background: #132b22;
+  color: #f5f6f2;
+  border-color: rgba(229, 237, 175, 0.16);
+}
+
+/* Split Bhejo Geometric Confetti Burst & Spring Savings Pill */
+.paid-confetti-burst {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.paid-confetti-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border-radius: 2px;
+  opacity: 0;
+  animation: paidConfettiPop 780ms cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes paidConfettiPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot));
+  }
+}
+
+.paid-drop-badge-pop,
+.paid-drop-badge-idle {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: rgba(229, 237, 175, 0.16);
+  color: #e5edaf;
+  border: 1px solid rgba(229, 237, 175, 0.28);
+}
+
+.paid-drop-badge-pop {
+  animation: paidBadgePop 360ms cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+@keyframes paidBadgePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
 .chapter-well.surface-ink::before,
 .chapter-well.surface-slate::before {
   content: '';

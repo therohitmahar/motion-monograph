@@ -191,6 +191,7 @@ export const AddEffectModal: React.FC<Props> = ({ onClose, onAdd }) => {
                 <option value="paper">Paper</option>
                 <option value="ink">Ink</option>
                 <option value="lime">Lime</option>
+                <option value="forest">Forest</option>
                 <option value="slate">Slate</option>
               </select>
             </div>

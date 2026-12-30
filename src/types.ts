@@ -1,9 +1,10 @@
 export type EffectCategory = 'Scroll' | 'Type' | 'Pointer' | 'Surface';
 
-export type SurfaceTheme = 'paper' | 'ink' | 'lime' | 'slate';
+export type SurfaceTheme = 'paper' | 'ink' | 'lime' | 'slate' | 'forest';
 
 export type EffectRenderer =
   | 'maze-blur'
+  | 'amount-confetti'
   | 'optical-focus'
   | 'magnetic-button'
   | 'text-mask-split'

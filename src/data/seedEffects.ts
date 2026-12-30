@@ -26,6 +26,27 @@ export const SEED_EFFECTS: EffectItem[] = [
     createdAt: '2026-12-27',
   },
   {
+    id: 'amount-confetti-burst',
+    name: 'Amount Confetti Burst',
+    note: 'Exponential odometer roll into a 26-piece radial geometric burst',
+    description:
+      'From Split Bhejo. Rolls the printed bill down to the paid total on an easeOutExpo curve (640ms), then fires 26 deterministic geometric confetti chips alongside a spring-popping savings pill.',
+    category: 'Pointer',
+    sourceName: 'split bhejo',
+    tags: ['confetti', 'burst', 'odometer', 'amount', 'celebration'],
+    defaultSurface: 'forest',
+    span: 'wide',
+    renderer: 'amount-confetti',
+    params: [
+      { key: 'pieces', label: 'Confetti pieces', min: 12, max: 48, step: 2, defaultValue: 26 },
+      { key: 'spread', label: 'Burst spread', min: 48, max: 168, step: 8, unit: 'px', defaultValue: 96 },
+      { key: 'burstDuration', label: 'Burst duration', min: 400, max: 1400, step: 40, unit: 'ms', defaultValue: 780 },
+      { key: 'rollDuration', label: 'Roll duration', min: 240, max: 1200, step: 40, unit: 'ms', defaultValue: 640 },
+    ],
+    values: { pieces: 26, spread: 96, burstDuration: 780, rollDuration: 640 },
+    createdAt: '2026-12-30',
+  },
+  {
     id: 'magnetic-field',
     name: 'Magnetic Control',
     note: 'Damped pointer attraction with secondary label parallax',

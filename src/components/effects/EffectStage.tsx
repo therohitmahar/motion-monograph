@@ -1,6 +1,7 @@
 import React from 'react';
 import { EffectItem } from '../../types';
 import { MazeBlurReveal } from './MazeBlurReveal';
+import { AmountConfettiBurst } from './AmountConfettiBurst';
 import { OpticalRackFocus } from './OpticalRackFocus';
 import { MagneticButton } from './MagneticButton';
 import { TextMaskSplit } from './TextMaskSplit';
@@ -29,6 +30,15 @@ export const EffectStage: React.FC<Props> = ({
           compact={compact}
           replayKey={replayKey}
           onTelemetry={onTelemetry}
+        />
+      );
+    case 'amount-confetti':
+      return (
+        <AmountConfettiBurst
+          values={effect.values}
+          text={effect.sampleText}
+          compact={compact}
+          replayKey={replayKey}
         />
       );
     case 'optical-focus':

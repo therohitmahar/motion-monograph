@@ -5,7 +5,7 @@ import { SEED_EFFECTS } from './data/seedEffects';
 import { StudyChapter } from './components/StudyChapter';
 import { AddEffectModal } from './components/AddEffectModal';
 
-const STORAGE_KEY = 'monograph-darkroom-studies-v1';
+const STORAGE_KEY = 'monograph-darkroom-studies-v2';
 
 function loadEffects(): EffectItem[] {
   try {
@@ -67,7 +67,7 @@ export const App: React.FC = () => {
           </a>
 
           <nav className="header-nav" aria-label="Jump to study">
-            {effects.slice(0, 6).map((e) => (
+            {effects.slice(0, 7).map((e) => (
               <a key={e.id} href={`#study-${e.id}`}>
                 {e.name.split(' ')[0]}
               </a>

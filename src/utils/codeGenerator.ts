@@ -84,6 +84,71 @@ lines.forEach((el, i) => {
 }`;
     }
 
+    case 'amount-confetti': {
+      const pieces = Math.round(v.pieces ?? 26);
+      const spread = v.spread ?? 96;
+      const burstDur = v.burstDuration ?? 780;
+      const rollDur = v.rollDuration ?? 640;
+
+      if (tab === 'gsap') {
+        return `// 1. Roll amount with expo.out (${rollDur}ms), then radial burst (${pieces} pieces)
+gsap.to(counter, {
+  val: paidAmount,
+  duration: ${(rollDur / 1000).toFixed(2)},
+  ease: 'expo.out',
+  onComplete: () => {
+    gsap.fromTo('.paid-confetti-piece',
+      { x: 0, y: 0, scale: 0.4, opacity: 1 },
+      {
+        x: (i) => Math.cos((Math.PI * 2 * i) / ${pieces}) * ${spread},
+        y: (i) => Math.sin((Math.PI * 2 * i) / ${pieces}) * ${spread} - 16,
+        rotation: (i) => ((i * 53) % 360) - 180,
+        scale: 1,
+        opacity: 0,
+        duration: ${(burstDur / 1000).toFixed(2)},
+        ease: 'power3.out',
+        stagger: { each: 0.022, from: 'start' },
+      }
+    );
+  },
+});`;
+      }
+      if (tab === 'react') {
+        return `const COLORS = ['#FAC4D7', '#E5EDAF', '#4ADE80', '#FCD34D', '#FFFFFF', '#5EEAD4'];
+const scale = ${(spread / 96).toFixed(2)};
+
+const confetti = Array.from({ length: ${pieces} }, (_, i) => {
+  const angle = (Math.PI * 2 * i) / ${pieces} + ((i % 3) - 1) * 0.12;
+  const dist = (68 + (i % 5) * 24) * scale;
+  return {
+    id: i,
+    tx: Math.round(Math.cos(angle) * dist),
+    ty: Math.round(Math.sin(angle) * dist - 16 * scale),
+    rot: ((i * 53) % 360) - 180,
+    color: COLORS[i % COLORS.length],
+    delay: (i % 4) * 22,
+  };
+});`;
+      }
+      return `.paid-confetti-burst {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 0; height: 0;
+  pointer-events: none;
+}
+.paid-confetti-piece {
+  position: absolute; left: 0; top: 0;
+  border-radius: 2px;
+  opacity: 0;
+  animation: paidConfettiPop ${burstDur}ms cubic-bezier(0.12, 0.85, 0.25, 1) forwards;
+}
+@keyframes paidConfettiPop {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1) rotate(var(--rot)); }
+}`;
+    }
+
     case 'optical-focus': {
       const blur = v.maxBlur ?? 12;
       const scale = v.startScale ?? 0.94;
